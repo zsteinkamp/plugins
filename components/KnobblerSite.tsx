@@ -24,7 +24,7 @@ export default async function KnobblerSite() {
     release?.assets?.[0]?.browser_download_url ?? REPO_RELEASES
   const releaseName: string | undefined = release?.name
   return (
-    <div className="w-full bg-background text-foreground overflow-x-hidden">
+    <div className="relative w-full bg-background text-foreground overflow-x-hidden">
       {/* Top nav */}
       <nav className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between gap-4 bg-black/80 px-4 py-4 sm:px-10 sm:py-5">
         <Link
@@ -33,16 +33,16 @@ export default async function KnobblerSite() {
         >
           ← <span className="hidden sm:inline">Zack&apos;s </span>Plugins
         </Link>
-        <div className="flex items-center gap-3 sm:gap-5">
+        <div className="flex min-w-0 items-center gap-3 sm:gap-5">
           <Link
             href={downloadUrl}
-            className="inline-flex flex-col items-center sm:flex-row sm:gap-3 px-4 sm:px-5 py-2 sm:py-3 bg-highlight2 text-lcdbg font-heading rounded-sm shadow-lg border-2 border-white hover:bg-highlight transition-colors"
+            className="inline-flex min-w-0 flex-col items-center sm:flex-row sm:gap-3 px-4 sm:px-5 py-2 sm:py-3 bg-highlight2 text-lcdbg font-heading rounded-sm shadow-lg border-2 border-white hover:bg-highlight transition-colors"
           >
             <span className="text-sm sm:text-lg tracking-wide uppercase whitespace-nowrap">
               ↓ Download Latest
             </span>
             {releaseName && (
-              <span className="text-[10px] sm:text-xs uppercase tracking-widest opacity-80 whitespace-nowrap">
+              <span className="text-[10px] sm:text-xs uppercase tracking-widest opacity-80 text-center sm:whitespace-nowrap">
                 {releaseName}
               </span>
             )}

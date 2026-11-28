@@ -12,10 +12,10 @@ const SIZES = {
   large: {
     // A tilt makes the box taller than its layout box, so the vertical margin
     // keeps the corners clear of what's above and below it.
-    box: 'gap-3 sm:gap-6 max-w-4xl px-8 py-6 my-6 sm:my-8',
-    label: 'gap-3 text-[28px]',
-    dot: 'h-4 w-4',
-    text: 'text-[32px] sm:text-[40px]',
+    box: 'gap-2 sm:gap-6 max-w-4xl px-5 py-4 sm:px-8 sm:py-6 my-6 sm:my-8',
+    label: 'gap-2 sm:gap-3 text-base sm:text-[28px]',
+    dot: 'h-3 w-3 sm:h-4 sm:w-4',
+    text: 'text-2xl sm:text-[40px]',
   },
   small: {
     box: 'gap-2 sm:gap-4 max-w-2xl px-5 py-3 my-3',
@@ -39,7 +39,7 @@ export default function KnobblerSaleBanner({
   return (
     <Link
       href={href}
-      className={`not-prose inline-flex flex-col sm:flex-row items-center text-center ${s.box} bg-yellow-300 hover:bg-yellow-200 transition-colors text-black rounded-md shadow-2xl ring-2 ring-yellow-100 rotate-[-5deg] -translate-y-1/2 ${className}`}
+      className={`not-prose inline-flex flex-col sm:flex-row items-center text-center ${s.box} bg-yellow-300 hover:bg-yellow-200 transition-colors text-black rounded-md shadow-2xl ring-2 ring-yellow-100 rotate-[-5deg] sm:-translate-y-1/2 ${className}`}
     >
       <span
         className={`inline-flex shrink-0 items-center ${s.label} font-heading uppercase tracking-widest font-bold`}
