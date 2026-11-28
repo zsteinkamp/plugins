@@ -3,9 +3,10 @@ import Link from 'next/link'
 // Year-end sale. Every page that shows this renders per request
 // (force-dynamic), so the banner takes itself down at midnight Pacific on
 // Dec 31 with no redeploy.
-const SALE_ENDS = Date.parse('2027-01-01T08:00:00Z')
-const SALE_PRICE = '$12.99 US'
-const REGULAR_PRICE = '$19.99'
+export const SALE_ENDS = Date.parse('2027-01-01T08:00:00Z')
+export const SALE_PRICE = '$12.99 US'
+export const REGULAR_PRICE = '$19.99'
+export const saleIsOn = () => Date.now() < SALE_ENDS
 
 const SIZES = {
   large: {
@@ -33,7 +34,7 @@ export default function KnobblerSaleBanner({
   size?: keyof typeof SIZES
   className?: string
 }) {
-  if (Date.now() >= SALE_ENDS) return null
+  if (!saleIsOn()) return null
   const s = SIZES[size]
   return (
     <Link
