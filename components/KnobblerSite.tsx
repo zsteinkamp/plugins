@@ -1,16 +1,66 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import Footer from '@/components/Footer'
+import { headers } from 'next/headers'
 import { getReleases } from '@/lib/dataUtils'
 
 const DOCS_HREF = '/m4l-Knobbler4/index'
 const REPO_RELEASES = 'https://github.com/zsteinkamp/m4l-Knobbler4/releases'
+const IOS_STORE_URL = 'https://apps.apple.com/app/knobbler/id6740183923'
+const ANDROID_STORE_URL =
+  'https://play.google.com/store/apps/details?id=com.anonymous.knobblernative'
 
-export default function KnobblerSite() {
+// Year-end sale. The page renders per request (force-dynamic), so the promo
+// takes itself down at midnight Pacific on Dec 31 with no redeploy.
+const SALE_ENDS = Date.parse('2027-01-01T08:00:00Z')
+const SALE_PRICE = '$12.99 US'
+const REGULAR_PRICE = '$19.99'
+
+function SaleBanner({
+  href,
+  className = '',
+}: {
+  href: string
+  className?: string
+}) {
+  return (
+    <Link
+      href={href}
+      className={
+        // A tilt makes the box taller than its layout box, so the vertical
+        // margin keeps the corners clear of what's above and below it.
+        'inline-flex flex-col sm:flex-row items-center gap-3 sm:gap-6 max-w-4xl px-8 py-6 my-6 sm:my-8 bg-yellow-300 hover:bg-yellow-200 transition-colors text-black rounded-md shadow-2xl ring-2 ring-yellow-100 rotate-[-5deg] ' +
+        className
+      }
+    >
+      <span className="inline-flex shrink-0 items-center gap-3 font-heading uppercase tracking-widest text-[28px] font-bold">
+        <span className="h-4 w-4 rounded-full bg-black animate-pulse" />
+        Year-end sale
+      </span>
+      <span className="text-[32px] sm:text-[40px] leading-tight">
+        Knobbler Lifetime for <strong>{SALE_PRICE}</strong>{' '}
+        <span className="text-black/60">
+          (was <s>{REGULAR_PRICE}</s>)
+        </span>{' '}
+        on iOS and Android through December 31.
+      </span>
+    </Link>
+  )
+}
+
+export default async function KnobblerSite() {
+  // The sale banner goes straight to the store for the visitor's platform.
+  // Everything that isn't Android gets the App Store: iPadOS Safari reports
+  // itself as a Mac, so "not Android" is the only test that catches iPads.
+  const userAgent = (await headers()).get('user-agent') ?? ''
+  const saleHref = /android/i.test(userAgent)
+    ? ANDROID_STORE_URL
+    : IOS_STORE_URL
   const release = getReleases('m4l-Knobbler4')
   const downloadUrl: string =
     release?.assets?.[0]?.browser_download_url ?? REPO_RELEASES
   const releaseName: string | undefined = release?.name
+  const isSaleOn = Date.now() < SALE_ENDS
   return (
     <div className="w-full bg-background text-foreground overflow-x-hidden">
       {/* Top nav */}
@@ -60,60 +110,63 @@ export default function KnobblerSite() {
           <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-transparent to-background/40" />
         </div>
 
-        <div className="relative z-10 max-w-4xl mx-4 sm:mx-10 my-32 px-8 py-16 sm:px-16 sm:py-20 text-center bg-black/55 backdrop-blur-sm rounded-md ring-1 ring-white/10 shadow-2xl">
-          <p className="font-heading uppercase tracking-[0.4em] text-highlight2 text-sm sm:text-base mb-6">
-            Knobbler for Ableton Live
-          </p>
-          <h1 className="font-heading text-5xl sm:text-7xl lg:text-8xl leading-[0.95] text-highlight mb-8">
-            Mix. Launch. Tweak.
-            <br />
-            All in your hands.
-          </h1>
-          <p className="text-lg sm:text-2xl text-foreground/85 max-w-3xl mx-auto leading-relaxed mb-4">
-            An auto-labeling, auto-coloring, multitouch control surface for
-            Ableton Live — running on the iPad, iPhone, or Android device you
-            already own.
-          </p>
-          <p className="text-lg sm:text-2xl text-highlight max-w-3xl mx-auto leading-relaxed mb-4">
-            Now with Split view, button sliders, and macro variations!
-          </p>
-          <p className="text-base sm:text-xl text-foreground/75 max-w-3xl mx-auto leading-relaxed mb-12">
-            Five views, a tap apart. <strong>Knobbler</strong> puts assignable
-            faders, buttons and X-Y pads on any parameter you can map, across as
-            many named pages as you need. <strong>Bluhand</strong> grabs every knob on the selected
-            device. <strong>Mixer</strong> covers the whole set,{' '}
-            <strong>Clips</strong> launches it, and the new{' '}
-            <strong>Split</strong> view puts any two of them on screen at once.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="https://apps.apple.com/app/knobbler/id6740183923"
-              className="inline-flex items-center px-7 py-4 bg-highlight text-lcdbg font-heading text-xl tracking-wide rounded-sm hover:bg-highlight2 transition-colors"
-            >
-              Get it on iOS
-            </Link>
-            <Link
-              href="https://play.google.com/store/apps/details?id=com.anonymous.knobblernative"
-              className="inline-flex items-center px-7 py-4 border border-highlight2 text-highlight2 font-heading text-xl tracking-wide rounded-sm hover:bg-highlight2 hover:text-lcdbg transition-colors"
-            >
-              Get it on Android
-            </Link>
-          </div>
-          <div className="mt-6 flex flex-col items-center gap-1">
-            <Link
-              href={downloadUrl}
-              className="font-heading text-base sm:text-lg text-highlight2 hover:text-highlight underline underline-offset-4 decoration-highlight2/40 hover:decoration-highlight tracking-wide"
-            >
-              ↓ Download the free Max for Live device
-            </Link>
-            {releaseName && (
-              <span className="text-xs sm:text-sm text-foreground/55 font-heading uppercase tracking-widest">
-                Latest: {releaseName}
-              </span>
-            )}
-          </div>
-          <div className="mt-10 text-sm text-foreground/60 font-heading uppercase tracking-[0.3em]">
-            Scroll to see it in action ↓
+        <div className="relative z-10 flex flex-col items-center gap-6 mx-4 sm:mx-10 my-32">
+          {isSaleOn && <SaleBanner href={saleHref} className="text-center" />}
+          <div className="max-w-4xl px-8 py-16 sm:px-16 sm:py-20 text-center bg-black/55 backdrop-blur-sm rounded-md ring-1 ring-white/10 shadow-2xl">
+            <p className="font-heading uppercase tracking-[0.4em] text-highlight2 text-sm sm:text-base mb-6">
+              Knobbler for Ableton Live
+            </p>
+            <h1 className="font-heading text-5xl sm:text-7xl lg:text-8xl leading-[0.95] text-highlight mb-8">
+              Mix. Launch. Tweak.
+              <br />
+              All in your hands.
+            </h1>
+            <p className="text-lg sm:text-2xl text-foreground/85 max-w-3xl mx-auto leading-relaxed mb-4">
+              An auto-labeling, auto-coloring, multitouch control surface for
+              Ableton Live — running on the iPad, iPhone, or Android device you
+              already own.
+            </p>
+            <p className="text-lg sm:text-2xl text-highlight max-w-3xl mx-auto leading-relaxed mb-4">
+              Now with Split view, button sliders, and macro variations!
+            </p>
+            <p className="text-base sm:text-xl text-foreground/75 max-w-3xl mx-auto leading-relaxed mb-12">
+              Five views, a tap apart. <strong>Knobbler</strong> puts assignable
+              faders, buttons and X-Y pads on any parameter you can map, across as
+              many named pages as you need. <strong>Bluhand</strong> grabs every knob on the selected
+              device. <strong>Mixer</strong> covers the whole set,{' '}
+              <strong>Clips</strong> launches it, and the new{' '}
+              <strong>Split</strong> view puts any two of them on screen at once.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <Link
+                href={IOS_STORE_URL}
+                className="inline-flex items-center px-7 py-4 bg-highlight text-lcdbg font-heading text-xl tracking-wide rounded-sm hover:bg-highlight2 transition-colors"
+              >
+                Get it on iOS
+              </Link>
+              <Link
+                href={ANDROID_STORE_URL}
+                className="inline-flex items-center px-7 py-4 border border-highlight2 text-highlight2 font-heading text-xl tracking-wide rounded-sm hover:bg-highlight2 hover:text-lcdbg transition-colors"
+              >
+                Get it on Android
+              </Link>
+            </div>
+            <div className="mt-6 flex flex-col items-center gap-1">
+              <Link
+                href={downloadUrl}
+                className="font-heading text-base sm:text-lg text-highlight2 hover:text-highlight underline underline-offset-4 decoration-highlight2/40 hover:decoration-highlight tracking-wide"
+              >
+                ↓ Download the free Max for Live device
+              </Link>
+              {releaseName && (
+                <span className="text-xs sm:text-sm text-foreground/55 font-heading uppercase tracking-widest">
+                  Latest: {releaseName}
+                </span>
+              )}
+            </div>
+            <div className="mt-10 text-sm text-foreground/60 font-heading uppercase tracking-[0.3em]">
+              Scroll to see it in action ↓
+            </div>
           </div>
         </div>
       </section>
@@ -433,6 +486,7 @@ export default function KnobblerSite() {
             Drop the free Max for Live device into Ableton, install the
             companion app on your tablet or phone, and you&apos;re playing.
           </p>
+          {isSaleOn && <SaleBanner href={saleHref} className="text-center" />}
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               href={DOCS_HREF}
