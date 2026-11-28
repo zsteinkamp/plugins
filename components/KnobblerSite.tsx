@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import Footer from '@/components/Footer'
+import KnobblerSaleBanner from '@/components/KnobblerSaleBanner'
 import { headers } from 'next/headers'
 import { getReleases } from '@/lib/dataUtils'
 
@@ -9,44 +10,6 @@ const REPO_RELEASES = 'https://github.com/zsteinkamp/m4l-Knobbler4/releases'
 const IOS_STORE_URL = 'https://apps.apple.com/app/knobbler/id6740183923'
 const ANDROID_STORE_URL =
   'https://play.google.com/store/apps/details?id=com.anonymous.knobblernative'
-
-// Year-end sale. The page renders per request (force-dynamic), so the promo
-// takes itself down at midnight Pacific on Dec 31 with no redeploy.
-const SALE_ENDS = Date.parse('2027-01-01T08:00:00Z')
-const SALE_PRICE = '$12.99 US'
-const REGULAR_PRICE = '$19.99'
-
-function SaleBanner({
-  href,
-  className = '',
-}: {
-  href: string
-  className?: string
-}) {
-  return (
-    <Link
-      href={href}
-      className={
-        // A tilt makes the box taller than its layout box, so the vertical
-        // margin keeps the corners clear of what's above and below it.
-        'inline-flex flex-col sm:flex-row items-center gap-3 sm:gap-6 max-w-4xl px-8 py-6 my-6 sm:my-8 bg-yellow-300 hover:bg-yellow-200 transition-colors text-black rounded-md shadow-2xl ring-2 ring-yellow-100 rotate-[-5deg] ' +
-        className
-      }
-    >
-      <span className="inline-flex shrink-0 items-center gap-3 font-heading uppercase tracking-widest text-[28px] font-bold">
-        <span className="h-4 w-4 rounded-full bg-black animate-pulse" />
-        Year-end sale
-      </span>
-      <span className="text-[32px] sm:text-[40px] leading-tight">
-        Knobbler Lifetime for <strong>{SALE_PRICE}</strong>{' '}
-        <span className="text-black/60">
-          (was <s>{REGULAR_PRICE}</s>)
-        </span>{' '}
-        on iOS and Android through December 31.
-      </span>
-    </Link>
-  )
-}
 
 export default async function KnobblerSite() {
   // The sale banner goes straight to the store for the visitor's platform.
@@ -60,7 +23,6 @@ export default async function KnobblerSite() {
   const downloadUrl: string =
     release?.assets?.[0]?.browser_download_url ?? REPO_RELEASES
   const releaseName: string | undefined = release?.name
-  const isSaleOn = Date.now() < SALE_ENDS
   return (
     <div className="w-full bg-background text-foreground overflow-x-hidden">
       {/* Top nav */}
@@ -111,7 +73,7 @@ export default async function KnobblerSite() {
         </div>
 
         <div className="relative z-10 flex flex-col items-center gap-6 mx-4 sm:mx-10 my-32">
-          {isSaleOn && <SaleBanner href={saleHref} className="text-center" />}
+          <KnobblerSaleBanner href={saleHref} />
           <div className="max-w-4xl px-8 py-16 sm:px-16 sm:py-20 text-center bg-black/55 backdrop-blur-sm rounded-md ring-1 ring-white/10 shadow-2xl">
             <p className="font-heading uppercase tracking-[0.4em] text-highlight2 text-sm sm:text-base mb-6">
               Knobbler for Ableton Live
@@ -486,7 +448,7 @@ export default async function KnobblerSite() {
             Drop the free Max for Live device into Ableton, install the
             companion app on your tablet or phone, and you&apos;re playing.
           </p>
-          {isSaleOn && <SaleBanner href={saleHref} className="text-center" />}
+          <KnobblerSaleBanner href={saleHref} />
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               href={DOCS_HREF}

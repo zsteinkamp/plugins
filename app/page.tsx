@@ -7,6 +7,7 @@ import { getSortedPluginData } from '@/lib/dataUtils'
 import { PluginMeta } from '@/index'
 import PageContents from '@/components/PageContents'
 import KnobblerPromo from '@/components/KnobblerPromo'
+import KnobblerSaleBanner from '@/components/KnobblerSaleBanner'
 
 export const dynamic = 'force-dynamic'
 
@@ -51,6 +52,9 @@ export default function Page() {
           <div className="pt-4 lg:pt-0 lg:pl-8 m-auto">
             <KnobblerPromo />
           </div>
+        </div>
+        <div className="flex justify-center mb-8">
+          <KnobblerSaleBanner href="/knobbler" size="small" />
         </div>
         <RecentPlugins num={4} />
         <PluginList />

@@ -1,0 +1,58 @@
+import Link from 'next/link'
+
+// Year-end sale. Every page that shows this renders per request
+// (force-dynamic), so the banner takes itself down at midnight Pacific on
+// Dec 31 with no redeploy.
+const SALE_ENDS = Date.parse('2027-01-01T08:00:00Z')
+const SALE_PRICE = '$12.99 US'
+const REGULAR_PRICE = '$19.99'
+
+const SIZES = {
+  large: {
+    // A tilt makes the box taller than its layout box, so the vertical margin
+    // keeps the corners clear of what's above and below it.
+    box: 'gap-3 sm:gap-6 max-w-4xl px-8 py-6 my-6 sm:my-8',
+    label: 'gap-3 text-[28px]',
+    dot: 'h-4 w-4',
+    text: 'text-[32px] sm:text-[40px]',
+  },
+  small: {
+    box: 'gap-2 sm:gap-4 max-w-2xl px-5 py-3 my-3',
+    label: 'gap-2 text-sm',
+    dot: 'h-2 w-2',
+    text: 'text-base sm:text-lg',
+  },
+}
+
+export default function KnobblerSaleBanner({
+  href,
+  size = 'large',
+  className = '',
+}: {
+  href: string
+  size?: keyof typeof SIZES
+  className?: string
+}) {
+  if (Date.now() >= SALE_ENDS) return null
+  const s = SIZES[size]
+  return (
+    <Link
+      href={href}
+      className={`not-prose inline-flex flex-col sm:flex-row items-center text-center ${s.box} bg-yellow-300 hover:bg-yellow-200 transition-colors text-black rounded-md shadow-2xl ring-2 ring-yellow-100 rotate-[-5deg] -translate-y-1/2 ${className}`}
+    >
+      <span
+        className={`inline-flex shrink-0 items-center ${s.label} font-heading uppercase tracking-widest font-bold`}
+      >
+        <span className={`${s.dot} rounded-full bg-black animate-pulse`} />
+        Year-end sale
+      </span>
+      <span className={`${s.text} leading-tight`}>
+        Knobbler Lifetime for <strong>{SALE_PRICE}</strong>{' '}
+        <span className="text-black/60">
+          (was <s>{REGULAR_PRICE}</s>)
+        </span>{' '}
+        on iOS and Android through December 31.
+      </span>
+    </Link>
+  )
+}
