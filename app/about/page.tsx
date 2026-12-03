@@ -13,7 +13,7 @@ export default function Page() {
       title="About"
       sidebar={
         <>
-          <KnobblerPromo className="mb-8" />
+          <KnobblerPromo className="mb-8" newsletter />
           <TableOfContents
             pluginData={pluginData}
             className="max-h-screen overflow-y-auto"
@@ -124,7 +124,6 @@ export default function Page() {
             Each repo is the source of truth not only for its source code files,
             but for its documentation presented on this site.
           </p>
-          <KnobblerPromo className="mx-auto w-1/2" />
         </div>
       </div>
     </PageContents>

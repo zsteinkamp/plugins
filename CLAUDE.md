@@ -16,6 +16,8 @@ A Next.js 15 app (App Router, React 19, Tailwind CSS) that displays and serves d
 
 Development uses a VSCode DevContainer. See `make help` for all targets.
 
+**Run everything in the dev container, never on the host.** Dependencies live in a Docker volume, so the host's `node_modules` is empty on purpose. Use the Makefile targets, or `docker compose exec web <command>` from `dev/` (e.g. `npx tsc --noEmit`, `npm run lint`). The site is at http://localhost:3200.
+
 ## Architecture
 
 - **`data/plugins.yaml`** — Source of truth for all plugin metadata (title, key, category, repo URL, image, description, Discord links). The `key` field is used throughout as the plugin identifier.

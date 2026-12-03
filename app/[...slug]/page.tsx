@@ -180,7 +180,7 @@ export default async function Page({
         <>
           {plugin !== 'm4l-Knobbler4' ? (
             <div>
-              <KnobblerPromo className="mb-8" />
+              <KnobblerPromo className="mb-8" newsletter />
             </div>
           ) : null}
           <h4 className="font-heading text-highlight mb-8">

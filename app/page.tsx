@@ -50,7 +50,7 @@ export default function Page() {
             </p>
           </div>
           <div className="pt-4 lg:pt-0 lg:pl-8 m-auto">
-            <KnobblerPromo />
+            <KnobblerPromo newsletter />
           </div>
         </div>
         <div className="flex justify-center mb-8">
