@@ -3,17 +3,16 @@ import Link from 'next/link'
 import PageContents from '@/components/PageContents'
 import DocPages from '@/components/DocPages'
 import TableOfContents from '@/components/TableOfContents'
-import ReleaseTimeline, { TimelineData } from '@/components/ReleaseTimeline'
-import { getDataForPlugin, getSortedPluginData } from '@/lib/dataUtils'
+import ReleaseTimeline from '@/components/ReleaseTimeline'
+import {
+  getDataForPlugin,
+  getSortedPluginData,
+  getTimelineData,
+} from '@/lib/dataUtils'
 
 export const dynamic = 'force-dynamic'
 
 const PLUGIN = 'm4l-Knobbler4'
-// The timeline data is generated into the device repo (docs/timeline.json) from
-// the app's release notes + the device's GitHub releases, and refreshes on every
-// push. Read it straight from GitHub (CORS/raw) so this page is always current.
-const DATA_URL =
-  'https://raw.githubusercontent.com/zsteinkamp/m4l-Knobbler4/main/docs/timeline.json'
 
 export async function generateMetadata(): Promise<Metadata> {
   const p = getDataForPlugin(PLUGIN)
@@ -25,19 +24,9 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-async function getData(): Promise<TimelineData | null> {
-  try {
-    const res = await fetch(DATA_URL, { cache: 'no-store' })
-    if (!res.ok) return null
-    return (await res.json()) as TimelineData
-  } catch {
-    return null
-  }
-}
-
 export default async function Page() {
   const pluginData = getDataForPlugin(PLUGIN)
-  const data = await getData()
+  const data = getTimelineData(PLUGIN)
 
   return (
     <PageContents
@@ -74,8 +63,7 @@ export default async function Page() {
         <ReleaseTimeline data={data} />
       ) : (
         <p className="text-foreground">
-          The timeline data could not be loaded right now. It is generated into the device
-          repo and served from GitHub; try again shortly.
+          The timeline could not be loaded right now. Try again shortly.
         </p>
       )}
     </PageContents>

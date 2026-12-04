@@ -1,6 +1,7 @@
 import yaml from 'js-yaml'
 import fs from 'fs'
 import { DocMeta, PluginMeta } from '@/index'
+import type { TimelineData } from '@/components/ReleaseTimeline'
 import path from 'path'
 
 export const categorySortOrder = [
@@ -78,6 +79,21 @@ export const getDocsPath = (deviceKey: string, docsUri: string) => {
   const cleanUri = docsUri.replace(/\.md$/, '')
   const finalUri = cleanUri ? `${cleanUri}.md` : 'index.md'
   return cachePath(path.join(deviceKey, 'docs', finalUri))
+}
+
+// The release timeline, generated into the plugin repo's docs/ and refreshed by
+// `make sync` along with the docs pages. Null if missing or unreadable.
+export const getTimelineData = (deviceKey: string): TimelineData | null => {
+  try {
+    return JSON.parse(
+      fs.readFileSync(
+        path.join(cachePath(deviceKey), 'docs', 'timeline.json'),
+        'utf8'
+      )
+    )
+  } catch {
+    return null
+  }
 }
 
 // Pull YAML frontmatter (--- ... ---) off the top of a markdown string,
