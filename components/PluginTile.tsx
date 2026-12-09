@@ -80,7 +80,7 @@ const PluginTile: FC<TileProps> = ({
         ) : null}
         {mode === 'full' ? (
           <div className="flex items-center gap-2 text-sm font-heading uppercase tracking-[0.25em] text-foreground/40 group-hover:text-highlight transition-colors">
-            <span>Open</span>
+            <span>More</span>
             <span className="transition-transform duration-300 group-hover:translate-x-1">
               →
             </span>
