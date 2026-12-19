@@ -1,17 +1,17 @@
-import React, { ReactNode } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import Footer from "./Footer";
-import SideNav from "./SideNav";
+import React, { ReactNode } from 'react'
+import Link from 'next/link'
+import Image from 'next/image'
+import Footer from './Footer'
+import SideNav from './SideNav'
 
 export default function PageContents({
   title,
   sidebar,
   children,
 }: {
-  title: string;
-  sidebar: ReactNode;
-  children: ReactNode;
+  title: string
+  sidebar: ReactNode
+  children: ReactNode
 }) {
   return (
     <div className="flex mx-auto max-w-[80rem]">
@@ -35,5 +35,5 @@ export default function PageContents({
       </div>
       <SideNav>{sidebar}</SideNav>
     </div>
-  );
+  )
 }

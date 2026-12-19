@@ -5,7 +5,10 @@ import React, { FC } from 'react'
 // (knobbler-native/lib/newsletter.ts). The new tab shows Buttondown's result.
 const ENDPOINT = 'https://buttondown.com/api/emails/embed-subscribe/knobbler'
 
-const NewsletterSignup: FC = () => {
+const NewsletterSignup: FC<{
+  /** Hide the one-line blurb under the heading (for tight spots). */
+  hideBlurb?: boolean
+}> = ({ hideBlurb = false }) => {
   return (
     <form
       action={ENDPOINT}
@@ -13,11 +16,15 @@ const NewsletterSignup: FC = () => {
       target="_blank"
       className="not-prose mb-6 max-w-64 text-base"
     >
-      <h4 className="text-highlight">Knobbler Newsletter</h4>
-      <p className="mb-2">
-        New features as they happen. Tips and workflows to get the most from
-        Knobbler.
-      </p>
+      <h4 className={`text-highlight ${hideBlurb ? 'mb-2' : ''}`}>
+        Knobbler Newsletter
+      </h4>
+      {!hideBlurb && (
+        <p className="mb-2">
+          New features as they happen. Tips and workflows to get the most from
+          Knobbler.
+        </p>
+      )}
       <input type="hidden" name="embed" value="1" />
       <input type="hidden" name="tag" value="website" />
       <div className="flex flex-col gap-2">

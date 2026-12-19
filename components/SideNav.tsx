@@ -1,4 +1,4 @@
-import React, { ReactNode } from "react";
+import React, { ReactNode } from 'react'
 
 // The site's right-hand nav column: sticky on desktop, a hamburger-toggled
 // full-screen overlay on mobile (see .nav-outer in globals.css).
@@ -18,5 +18,5 @@ export default function SideNav({ children }: { children: ReactNode }) {
         </div>
       </div>
     </div>
-  );
+  )
 }

@@ -1,61 +1,38 @@
-import Link from "next/link";
-import Image from "next/image";
-import Footer from "@/components/Footer";
-import KnobblerSaleBanner from "@/components/KnobblerSaleBanner";
-import { headers } from "next/headers";
-import SideNav from "@/components/SideNav";
-import DocPages from "@/components/DocPages";
-import TableOfContents from "@/components/TableOfContents";
-import { getReleases, getSortedPluginData } from "@/lib/dataUtils";
+import Link from 'next/link'
+import Image from 'next/image'
+import Footer from '@/components/Footer'
+import KnobblerSaleBanner from '@/components/KnobblerSaleBanner'
+import { headers } from 'next/headers'
+import SideNav from '@/components/SideNav'
+import DownloadButton from '@/components/DownloadButton'
+import NewsletterSignup from '@/components/NewsletterSignup'
+import DocPages from '@/components/DocPages'
+import TableOfContents from '@/components/TableOfContents'
+import { getReleases, getSortedPluginData } from '@/lib/dataUtils'
 
-const DOCS_HREF = "/m4l-Knobbler4/index";
-const REPO_RELEASES = "https://github.com/zsteinkamp/m4l-Knobbler4/releases";
-const IOS_STORE_URL = "https://apps.apple.com/app/knobbler/id6740183923";
+const DOCS_HREF = '/m4l-Knobbler4/index'
+const REPO_RELEASES = 'https://github.com/zsteinkamp/m4l-Knobbler4/releases'
+const IOS_STORE_URL = 'https://apps.apple.com/app/knobbler/id6740183923'
 const ANDROID_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.anonymous.knobblernative";
+  'https://play.google.com/store/apps/details?id=com.anonymous.knobblernative'
 
 export default async function KnobblerSite() {
   // The sale banner goes straight to the store for the visitor's platform.
   // Everything that isn't Android gets the App Store: iPadOS Safari reports
   // itself as a Mac, so "not Android" is the only test that catches iPads.
-  const userAgent = (await headers()).get("user-agent") ?? "";
+  const userAgent = (await headers()).get('user-agent') ?? ''
   const saleHref = /android/i.test(userAgent)
     ? ANDROID_STORE_URL
-    : IOS_STORE_URL;
-  const release = getReleases("m4l-Knobbler4");
+    : IOS_STORE_URL
+  const release = getReleases('m4l-Knobbler4')
   const downloadUrl: string =
-    release?.assets?.[0]?.browser_download_url ?? REPO_RELEASES;
-  const releaseName: string | undefined = release?.name;
+    release?.assets?.[0]?.browser_download_url ?? REPO_RELEASES
+  const releaseName: string | undefined = release?.name
   return (
     <div className="flex w-full">
       <div className="relative min-w-0 flex-1 bg-background text-foreground overflow-x-hidden">
-        {/* Top nav. On mobile, pr-16 leaves room for the sidebar's hamburger. */}
-        <nav className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between gap-4 bg-black/80 py-4 pl-4 pr-16 sm:px-10 sm:py-5">
-          <Link
-            href="/"
-            className="font-heading text-lg sm:text-2xl text-highlight hover:text-highlight2 transition-colors"
-          >
-            ← <span className="hidden sm:inline">Zack&apos;s </span>Plugins
-          </Link>
-          <div className="flex min-w-0 items-center gap-3 sm:gap-5">
-            <Link
-              href={downloadUrl}
-              className="inline-flex min-w-0 flex-col items-center sm:flex-row sm:gap-3 px-4 sm:px-5 py-2 sm:py-3 bg-highlight2 text-lcdbg font-heading rounded-sm shadow-lg border-2 border-white hover:bg-highlight transition-colors"
-            >
-              <span className="text-sm sm:text-lg tracking-wide uppercase whitespace-nowrap">
-                ↓ Download Latest
-              </span>
-              {releaseName && (
-                <span className="text-[10px] sm:text-xs uppercase tracking-widest opacity-80 text-center sm:whitespace-nowrap">
-                  {releaseName}
-                </span>
-              )}
-            </Link>
-          </div>
-        </nav>
-
         {/* Hero */}
-        <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden">
+        <section className="relative min-h-[100svh] flex flex-col items-center overflow-hidden">
           <div className="absolute inset-0">
             <Image
               src="/images/knobbler/dual-tablets.jpg"
@@ -69,8 +46,21 @@ export default async function KnobblerSite() {
             <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-transparent to-background/40" />
           </div>
 
-          <div className="relative z-10 flex flex-col items-center gap-6 mx-4 sm:mx-10 my-32">
-            <KnobblerSaleBanner href={saleHref} />
+          {/* Full-width shaded strip across the top of the hero */}
+          <div className="relative z-10 w-full flex flex-col items-center sm:flex-row sm:items-center sm:justify-between gap-x-8 px-6 sm:px-10 bg-black/55 backdrop-blur-sm shadow-2xl">
+            <DownloadButton plugin="m4l-Knobbler4" />
+            <div className="sm:pt-6">
+              <NewsletterSignup hideBlurb />
+            </div>
+          </div>
+          {/* The sale banner's usual upward shift is cancelled here, and pt-8
+              matches gap-6 + mb-2 below it, so it sits centered between the
+              top strip and the hero card. */}
+          <div className="relative z-10 flex flex-col items-center gap-6 mx-4 sm:mx-10 my-auto pt-8 pb-12">
+            <KnobblerSaleBanner
+              href={saleHref}
+              className="sm:!translate-y-0 mb-2"
+            />
             <div className="max-w-4xl px-8 py-16 sm:px-16 sm:py-20 text-center bg-black/55 backdrop-blur-sm rounded-md ring-1 ring-white/10 shadow-2xl">
               <p className="font-heading uppercase tracking-[0.4em] text-highlight2 text-sm sm:text-base mb-6">
                 Knobbler for Ableton Live
@@ -91,10 +81,10 @@ export default async function KnobblerSite() {
               <p className="text-base sm:text-xl text-foreground/75 max-w-3xl mx-auto leading-relaxed mb-12">
                 Five views, a tap apart. <strong>Knobbler</strong> puts
                 assignable faders, buttons and X-Y pads on any parameter you can
-                map, across as many named pages as you need.{" "}
+                map, across as many named pages as you need.{' '}
                 <strong>Bluhand</strong> grabs every knob on the selected
-                device. <strong>Mixer</strong> covers the whole set,{" "}
-                <strong>Clips</strong> launches it, and the new{" "}
+                device. <strong>Mixer</strong> covers the whole set,{' '}
+                <strong>Clips</strong> launches it, and the new{' '}
                 <strong>Split</strong> view puts any two of them on screen at
                 once.
               </p>
@@ -497,5 +487,5 @@ export default async function KnobblerSite() {
         />
       </SideNav>
     </div>
-  );
+  )
 }
