@@ -2,7 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import { Readable } from 'node:stream'
 import { Octokit } from '@octokit/rest'
-import archiver from 'archiver'
+import { ZipArchive } from 'archiver'
 import { PluginMeta } from '@/index'
 import { execSync } from 'node:child_process'
 
@@ -52,7 +52,7 @@ export const buildCategoryZip = async (
   category: string,
 ) => {
   const output = fs.createWriteStream(outPath)
-  const archive = archiver('zip', { zlib: { level: 6 } })
+  const archive = new ZipArchive({ zlib: { level: 6 } })
 
   const done = new Promise<void>((resolve, reject) => {
     output.on('close', () => resolve())
