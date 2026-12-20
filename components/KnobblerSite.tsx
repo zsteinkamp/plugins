@@ -61,15 +61,18 @@ export default async function KnobblerSite() {
               href={saleHref}
               className="sm:!translate-y-0 mb-2"
             />
-            <div className="max-w-4xl px-8 py-16 sm:px-16 sm:py-20 text-center bg-black/55 backdrop-blur-sm rounded-md ring-1 ring-white/10 shadow-2xl">
-              <p className="font-heading uppercase tracking-[0.4em] text-highlight2 text-sm sm:text-base mb-6">
-                Knobbler for Ableton Live
-              </p>
+            <div className="max-w-4xl px-8 py-16 sm:px-16 sm:py-20 text-center bg-black/[0.66] backdrop-blur-sm rounded-md ring-1 ring-white/10 shadow-2xl">
               <h1 className="font-heading text-5xl sm:text-7xl lg:text-8xl leading-[0.95] text-highlight mb-8">
-                Mix. Launch. Tweak.
+                Mix, Launch, Sculpt
                 <br />
                 All in your hands.
               </h1>
+              <p className="font-heading font-bold text-highlight2 text-[4rem] sm:text-[5rem] leading-none [text-shadow:0_1px_8px_rgba(0,0,0,0.9)]">
+                Knobbler
+              </p>
+              <p className="text-highlight text-lg sm:text-2xl [text-shadow:0_1px_8px_rgba(0,0,0,0.9)] mb-6">
+                for Ableton Live or Push 3 Standalone
+              </p>
               <p className="text-lg sm:text-2xl text-foreground/85 max-w-3xl mx-auto leading-relaxed mb-4">
                 An auto-labeling, auto-coloring, multitouch control surface for
                 Ableton Live — running on the iPad, iPhone, or Android device
@@ -133,7 +136,7 @@ export default async function KnobblerSite() {
               <h2 className="font-heading text-4xl sm:text-6xl text-highlight mb-6">
                 Push 3 Standalone,
                 <br />
-                fully on board.
+                native support.
               </h2>
               <p className="text-base sm:text-xl text-foreground/85 leading-relaxed mb-4">
                 Knobbler now talks directly to Ableton Push 3 in standalone mode
@@ -168,9 +171,9 @@ export default async function KnobblerSite() {
                 New
               </span>
               <h2 className="font-heading text-4xl sm:text-6xl text-highlight mb-6">
-                Two views at once,
+                Split screen,
                 <br />
-                your way.
+                two views at once.
               </h2>
               <p className="text-base sm:text-xl text-foreground/85 leading-relaxed mb-4">
                 The new <strong>Split</strong> view stacks any two app pages,
@@ -217,8 +220,8 @@ export default async function KnobblerSite() {
               <figure className="group">
                 <div className="relative aspect-[4/3] bg-lcdbg rounded-md overflow-hidden ring-1 ring-bghighlight shadow-xl">
                   <Image
-                    src="/images/knobbler/mixer.jpg"
-                    alt="Knobbler full-screen mixer view"
+                    src="/images/knobbler/mixer-levels.jpg"
+                    alt="Fingers riding Knobbler mixer faders, with live level meters"
                     fill
                     sizes="(min-width: 640px) 50vw, 100vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
@@ -238,11 +241,11 @@ export default async function KnobblerSite() {
               <figure className="group">
                 <div className="relative aspect-[4/3] bg-lcdbg rounded-md overflow-hidden ring-1 ring-bghighlight shadow-xl">
                   <Image
-                    src="/images/knobbler/clips.jpg"
-                    alt="Knobbler session-view clip grid"
+                    src="/images/knobbler/clips-launch.jpg"
+                    alt="Launching clips from the Knobbler clip grid on an iPad, with Push 3 behind"
                     fill
                     sizes="(min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                    className="object-cover object-[center_75%] transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                 </div>
                 <figcaption className="mt-5 text-center">
@@ -438,7 +441,7 @@ export default async function KnobblerSite() {
               Drop the free Max for Live device into Ableton, install the
               companion app on your tablet or phone, and you&apos;re playing.
             </p>
-            <KnobblerSaleBanner href={saleHref} />
+            <KnobblerSaleBanner href={saleHref} className="sm:!translate-y-0 !mb-16" />
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link
                 href={DOCS_HREF}
