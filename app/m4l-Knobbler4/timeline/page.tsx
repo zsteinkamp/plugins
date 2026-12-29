@@ -56,7 +56,7 @@ export default async function Page() {
       <p className="text-foreground mb-6 max-w-2xl">
         Every Knobbler release on one timeline, spaced by the real time between them: the
         app down one side, the Max for Live device down the other, and the photos and clips
-        from each device release running down the center. Hover or tap any release for its
+        from each release running down the center. Hover or tap any release for its
         full notes.
       </p>
       {data ? (

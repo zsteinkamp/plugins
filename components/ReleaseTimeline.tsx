@@ -18,6 +18,7 @@ type AppRelease = {
   date: string
   title: string
   notes: AppNote[]
+  images?: string[] // absent in data generated before app images existed
 }
 type DeviceRelease = {
   side: 'device'
@@ -219,11 +220,18 @@ function Row({
 }) {
   const dot = r.side === 'app' ? 'var(--highlight2)' : 'var(--highlight)'
   const card = <Card r={r} dot={dot} trigger={trigger} />
-  const thumb =
-    r.side === 'device' ? <Thumb r={r} onClick={(el) => onMedia(r, el, true)} /> : null
+  const thumb = <Thumb r={r} onClick={(el) => onMedia(r, el, true)} />
+  const mobileMedia = <div className="rtl-mobile-media">{thumb}</div>
   return (
     <div className={'rtl-row rtl-side-' + r.side} style={{ marginTop }}>
-      <div className="rtl-side rtl-left">{r.side === 'app' ? card : null}</div>
+      <div className="rtl-side rtl-left">
+        {r.side === 'app' ? (
+          <>
+            {card}
+            {mobileMedia}
+          </>
+        ) : null}
+      </div>
       <div className="rtl-center">
         <div className="rtl-dot" style={{ borderColor: dot }} />
         {thumb}
@@ -232,7 +240,7 @@ function Row({
         {r.side === 'device' ? (
           <>
             {card}
-            <div className="rtl-mobile-media">{thumb}</div>
+            {mobileMedia}
           </>
         ) : null}
       </div>
@@ -269,15 +277,20 @@ function Card({
   )
 }
 
-function Thumb({ r, onClick }: { r: DeviceRelease; onClick: (el: HTMLElement) => void }) {
-  const hasImg = r.images && r.images.length > 0
-  const total = (r.images?.length || 0) + (r.videos?.length || 0)
+function mediaOf(r: Release): { images: string[]; videos: string[] } {
+  return { images: r.images ?? [], videos: r.side === 'device' ? r.videos ?? [] : [] }
+}
+
+function Thumb({ r, onClick }: { r: Release; onClick: (el: HTMLElement) => void }) {
+  const { images, videos } = mediaOf(r)
+  const hasImg = images.length > 0
+  const total = images.length + videos.length
   if (total === 0) return null
   return (
     <div className="rtl-thumb" onClick={(e) => onClick(e.currentTarget)}>
       {hasImg ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img loading="lazy" src={r.images[0]} alt="" />
+        <img loading="lazy" src={images[0]} alt="" />
       ) : (
         <div className="rtl-play">
           <span>▶</span>
@@ -292,16 +305,19 @@ function Thumb({ r, onClick }: { r: DeviceRelease; onClick: (el: HTMLElement) =>
 function PanelBody({ release }: { release: Release }) {
   if (release.side === 'app') {
     return (
-      <ul className="rtl-ul">
-        {release.notes.map((n, i) => (
-          <li key={i}>
-            <span>
-              {n.text}
-              {n.tag && <span className="rtl-plat">{n.tag} only</span>}
-            </span>
-          </li>
-        ))}
-      </ul>
+      <>
+        <ul className="rtl-ul">
+          {release.notes.map((n, i) => (
+            <li key={i}>
+              <span>
+                {n.text}
+                {n.tag && <span className="rtl-plat">{n.tag} only</span>}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <Gallery release={release} />
+      </>
     )
   }
   return (
@@ -311,24 +327,30 @@ function PanelBody({ release }: { release: Release }) {
           {renderBold(p)}
         </p>
       ))}
-      {(release.images.length > 0 || release.videos.length > 0) && (
-        <div className="rtl-gallery">
-          {release.images.map((u, i) => (
-            <a key={'i' + i} href={u} target="_blank" rel="noopener noreferrer">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img loading="lazy" src={u} alt="" />
-            </a>
-          ))}
-          {release.videos.map((u, i) => (
-            <a key={'v' + i} href={u} target="_blank" rel="noopener noreferrer">
-              <span className="rtl-vid">
-                ▶<b>Watch clip</b>
-              </span>
-            </a>
-          ))}
-        </div>
-      )}
+      <Gallery release={release} />
     </>
+  )
+}
+
+function Gallery({ release }: { release: Release }) {
+  const { images, videos } = mediaOf(release)
+  if (images.length + videos.length === 0) return null
+  return (
+    <div className="rtl-gallery">
+      {images.map((u, i) => (
+        <a key={'i' + i} href={u} target="_blank" rel="noopener noreferrer">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img loading="lazy" src={u} alt="" />
+        </a>
+      ))}
+      {videos.map((u, i) => (
+        <a key={'v' + i} href={u} target="_blank" rel="noopener noreferrer">
+          <span className="rtl-vid">
+            ▶<b>Watch clip</b>
+          </span>
+        </a>
+      ))}
+    </div>
   )
 }
 
@@ -406,12 +428,13 @@ const CSS = `
   .rtl-spine { left: 13px; }
   .rtl-row { grid-template-columns: 26px 1fr; }
   .rtl-left, .rtl-right { grid-column: 2; align-items: flex-start; }
-  .rtl-left { justify-content: flex-start; }
+  .rtl-left { flex-direction: column; justify-content: flex-start; }
   .rtl-center { grid-column: 1; align-items: flex-start; }
+  .rtl-side-app .rtl-center { grid-row: 1; }
   .rtl-center .rtl-thumb { display: none; }
   .rtl-card { width: 100%; }
   .rtl-side-device .rtl-card { border-right: none; border-left: 3px solid var(--rtl-device); }
-  .rtl-mobile-media { display: block; margin-top: 10px; }
+  .rtl-mobile-media { display: block; width: 100%; margin-top: 10px; }
   .rtl-mobile-media .rtl-thumb { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .rtl-card { transition: none; } }
