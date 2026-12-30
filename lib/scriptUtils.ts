@@ -4,6 +4,7 @@ import { Readable } from 'node:stream'
 import { Octokit } from '@octokit/rest'
 import { ZipArchive } from 'archiver'
 import { PluginMeta } from '@/index'
+import { bundleAssets } from '@/lib/downloadUtils'
 import { execSync } from 'node:child_process'
 
 const octokit = new Octokit({ auth: process.env['GH_TOKEN'] })
@@ -70,7 +71,7 @@ export const buildCategoryZip = async (
   archive.pipe(output)
 
   for (const release of releases) {
-    for (const asset of release.assets) {
+    for (const asset of bundleAssets(release.assets)) {
       const assetUrl = new URL(asset.browser_download_url)
       const assetFname = path.basename(assetUrl.pathname)
       const resp = await fetch(assetUrl)

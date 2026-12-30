@@ -144,6 +144,14 @@
     Build custom control layouts tailored to each project — your configurations save with the Live set, ready to go 
     every time you open it.
 
+- title: Bristle
+  category: Instruments
+  key: juce-Bristle
+  image: https://github.com/zsteinkamp/juce-Bristle/raw/main/docs/bristle.png
+  repo: https://github.com/zsteinkamp/juce-Bristle
+  description: |
+    A VST3 / Audio Unit instrument that scatters thousands of copies of one short sound in time and space, like the bristles of a drummer's brush. Bring your own sounds, play it with MPE, and modulate everything.
+
 - title: SimulScrub
   category: Audio Effects
   discordUrl: https://discord.gg/8W6VeKq5SN

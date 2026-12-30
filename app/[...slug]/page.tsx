@@ -26,6 +26,27 @@ import path from 'node:path'
 
 export const dynamic = 'force-dynamic'
 
+const headingId = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+
+// The H2s and H3s, for the sidebar. Read from the markdown, not collected while
+// it renders: React finishes a long page after the sidebar, which then listed
+// only the first few.
+const headingsOf = (markdown: string): HeadingType[] =>
+  [
+    ...markdown
+      .replace(/^ *(```|~~~)[\s\S]*?^ *\1/gm, '')
+      .matchAll(/^(#{2,3})\s+(.+?)\s*#*\s*$/gm),
+  ].map(([, hashes, text]) => {
+    const title = text
+      .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .replace(/[*`]/g, '')
+    return { level: hashes.length, key: headingId(title), title }
+  })
+
 export async function generateMetadata({
   params,
 }: {
@@ -86,10 +107,10 @@ export default async function Page({
     rawMarkdown = await fsp.readFile(readmePath, 'utf-8')
   }
 
-  const toc: HeadingType[] = []
+  const toc = headingsOf(rawMarkdown)
 
-  // used by H2, H3
-  const addToTOC = (
+  // used by H2, H3; the id is what the sidebar links to
+  const withId = (
     tagName: string,
     {
       children,
@@ -99,17 +120,11 @@ export default async function Page({
   ) => {
     const level = Number(tagName.match(/h(\d)/)?.slice(1))
     if (level && children) {
-      const id = children
-        .toString()
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '')
-      toc.push({
-        level,
-        key: id,
-        title: children as string,
-      })
-      return React.createElement(tagName, { id }, children)
+      return React.createElement(
+        tagName,
+        { id: headingId(children.toString()) },
+        children
+      )
     } else {
       return React.createElement(tagName, {}, null)
     }
@@ -117,8 +132,8 @@ export default async function Page({
 
   const renderers: Components = {
     h1: () => null,
-    h2: (props) => addToTOC('h2', props),
-    h3: (props) => addToTOC('h3', props),
+    h2: (props) => withId('h2', props),
+    h3: (props) => withId('h3', props),
     a: ({
       href,
       title,
@@ -211,7 +226,7 @@ export default async function Page({
     >
       <div className="m-auto prose lg:prose-xl prose-invert px-8">
         <div className="flex flex-row">
-          <div className="flex-grow">
+          <div className="min-w-0 flex-grow">
             <DownloadButton plugin={plugin} />
             <DiscordButton className="" pluginData={pluginData} />
             <Markdown
