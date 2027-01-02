@@ -96,6 +96,42 @@ export const getTimelineData = (deviceKey: string): TimelineData | null => {
   }
 }
 
+// Releases that don't make a good headline on the marketing page: bug fixes,
+// and follow-ups to the release before ("More of the new look").
+const MINOR_RELEASE = /\bfix(es|ed)?\b|^more of\b/i
+
+// The newest app releases as short cards (title + first sentence of the lead
+// note), for the marketing page. Empty if there's no timeline data.
+export const getRecentHighlights = (deviceKey: string, count: number) => {
+  const releases = getTimelineData(deviceKey)?.appReleases ?? []
+  return releases
+    .filter((r) => r.notes.length > 0 && !MINOR_RELEASE.test(r.title))
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, count)
+    .map((r) => {
+      // Prefer a note that applies to both iOS and Android.
+      const note = (r.notes.find((n) => !n.tag) ?? r.notes[0]).text
+        .replace(/\*\*/g, '')
+        .replace(/\s*\(requires [^)]*\)/gi, '')
+      const sentence = note.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? note
+      return {
+        version: r.version,
+        title: r.title,
+        month: new Date(r.date).toLocaleDateString('en-US', {
+          month: 'long',
+          timeZone: 'UTC',
+        }),
+        date: new Date(r.date).toLocaleDateString('en-US', {
+          month: 'long',
+          day: 'numeric',
+          year: 'numeric',
+          timeZone: 'UTC',
+        }),
+        text: /[.!?]$/.test(sentence) ? sentence : sentence + '.',
+      }
+    })
+}
+
 // Pull YAML frontmatter (--- ... ---) off the top of a markdown string,
 // returning the parsed data and the remaining body.
 const parseFrontmatter = (raw: string) => {

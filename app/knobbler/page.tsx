@@ -4,9 +4,9 @@ import KnobblerSite from '@/components/KnobblerSite'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Knobbler — The Best Control Surface for Ableton Live',
+  title: 'Knobbler: A Touch Control Surface for Ableton Live',
   description:
-    'Knobbler turns your iPad, iPhone, or Android device into an auto-labeling, auto-coloring, multitouch control surface for Ableton Live.',
+    'Knobbler turns your iPad, iPhone, or Android device into a multitouch control surface that picks up its labels and colors from your Live set.',
 }
 
 export default function KnobblerPage() {

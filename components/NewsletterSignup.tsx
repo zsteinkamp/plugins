@@ -21,8 +21,8 @@ const NewsletterSignup: FC<{
       </h4>
       {!hideBlurb && (
         <p className="mb-2">
-          New features as they happen. Tips and workflows to get the most from
-          Knobbler.
+          I&apos;ll write when there&apos;s a new feature, and share tips and
+          workflows for getting more out of Knobbler.
         </p>
       )}
       <input type="hidden" name="embed" value="1" />
